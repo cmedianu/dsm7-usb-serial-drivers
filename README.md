@@ -19,7 +19,7 @@ Since the website Jadahl.com, another good source of DSM modules, has been offli
 
 See [the modules/ directory](https://github.com/robertklep/dsm7-usb-serial-drivers/tree/main/modules).
 
-Drivers for DSM 7.0 are available for most platforms, drivers for DSM 7.2 and 7.2 are slowly being added. If you're missing drivers for a particular platform, please [open an issue](https://github.com/robertklep/dsm7-usb-serial-drivers/issues) and I see what I can do (please also add the kernel version of your platform to your issue, you can find that out with `uname -a` from a terminal).
+Drivers for DSM 7.0 are available for most platforms, drivers for DSM 7.1 and 7.2 are slowly being added. If you're missing drivers for a particular platform, please [open an issue](https://github.com/robertklep/dsm7-usb-serial-drivers/issues) and I see what I can do (please also add the kernel version of your platform to your issue, you can find that out with `uname -a` from a terminal).
 
 ### Which platform does my Synology use?
 
@@ -52,7 +52,7 @@ wget 'https://github.com/robertklep/dsm7-usb-serial-drivers/raw/main/modules/gem
 
 You don't need to reboot your NAS for the modules to load, just execute the script after you completed the previous steps:
 ```
-# /usr/local/etc/rc.d/usb-serial-drivers.sh start
+sudo /usr/local/etc/rc.d/usb-serial-drivers.sh start
 ```
 
 ###### Note: if you don't want to use the script, at least make sure that you load `usbserial.ko` before any of the provided drivers, otherwise you'll get errors.
