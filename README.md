@@ -19,11 +19,18 @@ Since the website Jadahl.com, another good source of DSM modules, has been offli
 
 See [the modules/ directory](https://github.com/robertklep/dsm7-usb-serial-drivers/tree/main/modules).
 
-Drivers for DSM 7.0 are available for most platforms, drivers for DSM 7.1 and 7.2 are slowly being added. If you're missing drivers for a particular platform, please [open an issue](https://github.com/robertklep/dsm7-usb-serial-drivers/issues) and I see what I can do (please also add the kernel version of your platform to your issue, you can find that out with `uname -a` from a terminal).
+Drivers for DSM 7.0 are available for most platforms, drivers for DSM 7.1 and 7.2 are slowly being added (see note for DSM 7.3 below). If you're missing drivers for a particular platform, please [open an issue](https://github.com/robertklep/dsm7-usb-serial-drivers/issues) and I see what I can do (please also add the kernel version of your platform to your issue, you can find that out with `uname -a` from a terminal).
+
+###### Note: most 7.2 drivers will work on 7.3 as well. If not, please open an issue.
 
 ### Which platform does my Synology use?
 
 Find your Synology model [on this page](https://kb.synology.com/en-uk/DSM/tutorial/What_kind_of_CPU_does_my_NAS_have) and check the "Package Arch" column (second last).
+
+Alternatively, run the following command from a shell:
+```
+grep platform_name /etc/synoinfo.conf
+```
 
 ### Downloading a module
 
@@ -40,6 +47,10 @@ If you use a CLI tool like `wget` or `curl` to download the files, you also need
 wget 'https://github.com/robertklep/dsm7-usb-serial-drivers/raw/main/modules/geminilake/dsm-7.1/cp210x.ko'
 ```
 (notice the "raw" in the URL)
+
+### Help, I get an "Unknown symbol in module" error when loading the modules!
+
+Follow the above downloading instructions _carefully_.
 
 ### Installation
 
@@ -110,32 +121,11 @@ See the various projects' documentation for more information:
 * [Node-RED](https://nodered.org/docs/getting-started/docker#accessing-host-devices)
 * [Home Assistant](https://www.home-assistant.io/installation/linux#exposing-devices)
 
-### Building from source
+### Build environment
 
-I've built these modules in an Ubuntu 18.04.5 virtual machine on my Synology NAS.
+After having had numerous issues with the [official cross-compilation environment](https://help.synology.com/developer-guide/getting_started/prepare_environment.html), I've transitioned to a custom environment that runs on my Ubuntu server.
 
-To set up the build environment, I followed the steps [in this document](https://help.synology.com/developer-guide/getting_started/prepare_environment.html). The different NAS targets/platforms can be installed next to each other.
-
-To build the modules for a particular platform, I follow these steps:
-```
-sudo rm -fr /toolkit/build_env/ds.$platform-7.0/source
-sudo /toolkit/pkgscripts-ng/PkgCreate.py -X 0 -P 1 -v 7.0 --min-sdk 7.0 -p $platform $module
-cp -v /toolkit/build_env/ds.$platform-7.0/source/$module/*.ko /tmp
-```
-
-Replace `$platform` with the NAS platform, for example `apollolake`.
-Replace `$module` with the source directory name (found in `sources/` in this repository) relevant for that particular platform. For example, `apollolake` requires the `4.4.x` sources.
-
-Put together, to build for `apollolake`, the commands become:
-```
-sudo rm -fr /toolkit/build_env/ds.apollolake-7.0/source
-sudo /toolkit/pkgscripts-ng/PkgCreate.py -X 0 -P 1 -v 7.0 --min-sdk 7.0 -p apollolake 4.4.x
-cp -v /toolkit/build_env/ds.apollolake-7.0/source/$module/*.ko /tmp
-```
-
-Due to some concurrency issues that I haven't bothered to look into, the second step (`PkgCreate`) sometimes fails with a compilation error. If that happens, start over.
-
-The last step will copy the driver modules to `/tmp`
+Since it's basically a set of shell scripts that depend on a particular (very tailored to my server) directory structure, I don't think it's very useful to share. However, if you're really interested in building your own kernel modules, feel free contact me and I can explain how it works.
 
 ### Disclaimer
 
